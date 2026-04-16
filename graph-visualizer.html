@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attack Graph Visualizer | SecurePass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brandblue: '#0EA5E9',
+                        branddark: '#1E3A8A',
+                        brandpurple: '#7C3AED',
+                        brandpink: '#EC4899'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300 min-h-screen flex flex-col">
+
+    <nav class="w-full py-4 px-6 md:px-12 flex justify-between items-center backdrop-blur-md bg-white/70 dark:bg-slate-900/70 fixed top-0 z-50 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-4">
+            <a href="index.html" class="text-slate-500 hover:text-blue-500 transition-colors flex items-center gap-2 font-semibold">
+                <i class="fa-solid fa-arrow-left"></i> Back to Analyzer
+            </a>
+            <div class="h-6 w-px bg-slate-300 dark:bg-slate-700 hidden md:block"></div>
+            <span class="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-indigo-500 hidden md:block">Interactive Attack Graph</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <button id="themeToggle" class="text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-colors">
+                <i class="fa-solid fa-moon text-xl dark:hidden"></i>
+                <i class="fa-solid fa-sun text-xl hidden dark:block"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="w-full flex-grow pt-24 px-4 md:px-12 flex flex-col max-w-7xl mx-auto overflow-hidden">
+        
+        <div class="mb-6 animate-fade-in-up flex flex-col md:flex-row gap-4 justify-between items-center bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+            <div>
+                <h1 class="text-2xl font-bold text-blue-600 dark:text-blue-400">Markov Substitution Traversal</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Type a password to see how hacker dictionaries map your common substitutions (e.g. 'a' -> '@' -> '4'). Connections highlight crack paths!</p>
+            </div>
+            
+            <div class="flex gap-2 w-full md:w-auto">
+                <input type="text" id="wordInput" class="flex-grow md:w-64 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2 focus:outline-none focus:border-blue-500" placeholder="e.g. p@ssw0rd" autocomplete="off">
+            </div>
+        </div>
+
+        <div class="flex-grow w-full relative bg-white/50 dark:bg-slate-800/50 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-inner overflow-hidden flex justify-center items-center p-8 animate-fade-in-up" id="canvasContainer" style="animation-delay: 0.1s; min-height: 600px;">
+            <canvas id="graphCanvas" class="max-w-none block"></canvas>
+            
+            <div id="pathDisplay" class="absolute bottom-4 left-4 right-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-blue-500/30 rounded-xl p-4 shadow-lg text-center font-mono text-lg transition-opacity duration-300 opacity-0 pointer-events-none">
+                <!-- Path rendered here -->
+            </div>
+        </div>
+
+    </main>
+
+    <script src="js/AttackGraph.js"></script>
+    <script src="js/graph-visualizer.js"></script>
+</body>
+</html>

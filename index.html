@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecurePass Analyzer | DSA Powered</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Tailwind Custom Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brandblue: '#0EA5E9',
+                        branddark: '#1E3A8A',
+                        brandpurple: '#7C3AED',
+                        brandpink: '#EC4899'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="w-full py-4 px-6 md:px-12 flex justify-between items-center backdrop-blur-md bg-white/70 dark:bg-slate-900/70 fixed top-0 z-50 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brandblue to-brandpurple flex items-center justify-center text-white font-bold shadow-lg">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <span class="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-brandblue to-brandpurple">SecurePass</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <button id="themeToggle" class="text-slate-500 dark:text-slate-400 hover:text-brandblue transition-colors">
+                <i class="fa-solid fa-moon text-xl dark:hidden"></i>
+                <i class="fa-solid fa-sun text-xl hidden dark:block"></i>
+            </button>
+            <a href="https://github.com/yourrepo" target="_blank" class="text-slate-500 dark:text-slate-400 hover:text-brandpurple transition-colors">
+                <i class="fa-brands fa-github text-xl"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- App Content Wrapper -->
+    <main class="w-full flex-grow pt-24 px-4 md:px-12 flex flex-col lg:flex-row gap-8 max-w-7xl mx-auto overflow-x-hidden">
+        
+        <!-- Left Side: Analyzer Core -->
+        <section class="flex-1 w-full lg:w-1/2 flex flex-col gap-6 animate-fade-in-up">
+            
+            <div class="p-6 md:p-8 rounded-3xl glass-card relative overflow-hidden group">
+                <div class="absolute -top-24 -right-24 w-48 h-48 bg-brandpurple/20 rounded-full blur-3xl group-hover:bg-brandpink/20 transition-all duration-700"></div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-2">Analyze Strength</h1>
+                <p class="text-slate-500 dark:text-slate-400 mb-8 max-w-sm">Powered by AVL Trees, Heaps, and Graphs to instantly simulate realistic cracking paths.</p>
+                
+                <!-- Password Input Box -->
+                <div class="relative group">
+                    <input type="password" id="passwordInput" class="w-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl py-4 pl-12 pr-14 text-xl font-mono focus:outline-none focus:border-brandblue dark:focus:border-brandpurple transition-all shadow-sm" placeholder="Type a password..." autocomplete="off">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-lock text-slate-400 group-focus-within:text-brandblue transition-colors"></i>
+                    </div>
+                    <button id="toggleVisible" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+                        <i class="fa-solid fa-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+
+                <!-- Score Meter -->
+                <div class="mt-8">
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Score</span>
+                        <div class="text-3xl font-bold font-mono" id="scorePercent">0%</div>
+                    </div>
+                    <div class="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="scoreBar" class="h-full w-0 bg-red-500 transition-all duration-500 ease-out shadow-[0_0_10px_rgba(239,68,68,0.5)]"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Crack Time & Hardware Estimates -->
+            <div class="p-6 rounded-3xl glass-card grid grid-cols-1 md:grid-cols-3 gap-4 border border-slate-200 dark:border-slate-800">
+                <div class="flex flex-col items-center text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                    <i class="fa-solid fa-globe text-brandblue text-2xl mb-2"></i>
+                    <span class="text-xs text-slate-500 font-bold uppercase">Online Attack</span>
+                    <span id="timeOnline" class="font-mono font-bold mt-1 text-sm">Instant</span>
+                </div>
+                <div class="flex flex-col items-center text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                    <i class="fa-solid fa-microchip text-brandpurple text-2xl mb-2"></i>
+                    <span class="text-xs text-slate-500 font-bold uppercase">Offline GPU</span>
+                    <span id="timeGPU" class="font-mono font-bold mt-1 text-sm">Instant</span>
+                </div>
+                <div class="flex flex-col items-center text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                    <i class="fa-solid fa-server text-brandpink text-2xl mb-2"></i>
+                    <span class="text-xs text-slate-500 font-bold uppercase">Cloud ASIC</span>
+                    <span id="timeASIC" class="font-mono font-bold mt-1 text-sm">Instant</span>
+                </div>
+            </div>
+
+            <!-- Prioritized Feedback (Heap Output) -->
+            <div class="flex-grow p-6 rounded-3xl glass-card flex flex-col gap-4">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-list text-brandblue"></i> Actionable Feedback
+                </h3>
+                <div id="feedbackList" class="flex flex-col gap-3 overflow-y-auto max-h-48 custom-scrollbar">
+                    <div class="text-slate-400 italic text-sm text-center py-4">Start typing to see analysis...</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Right Side: Generator & DSA Visuals -->
+        <section class="flex-1 w-full lg:w-1/2 flex flex-col gap-6 animate-fade-in-up" style="animation-delay: 0.1s;">
+            <!-- Generator -->
+            <div class="p-6 rounded-3xl bg-gradient-to-br from-branddark to-indigo-950 text-white shadow-xl relative overflow-hidden mt-8 lg:mt-0">
+                <div class="absolute -bottom-24 -right-12 w-64 h-64 bg-brandblue/30 rounded-full blur-3xl"></div>
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-brandpink"></i> Password Generator
+                </h2>
+                
+                <div class="bg-white/10 border border-white/20 rounded-xl p-4 flex items-center justify-between mb-4 mt-2">
+                    <span id="generatedPassword" class="font-mono text-xl tracking-wider truncate mr-4 text-emerald-300">--------------</span>
+                    <button id="copyGenBtn" class="hover:text-brandblue transition-colors px-3 py-2 bg-white/5 rounded-lg active:scale-95">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 text-sm font-semibold mb-6">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="genUpper" checked class="accent-brandpink w-4 h-4"> Uppercase
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="genLower" checked class="accent-brandpink w-4 h-4"> Lowercase
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="genNums" checked class="accent-brandpink w-4 h-4"> Numbers
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="genSymbols" checked class="accent-brandpink w-4 h-4"> Symbols
+                    </label>
+                </div>
+                
+                <button id="generateBtn" class="w-full py-4 rounded-xl bg-brandpink hover:bg-pink-600 transition-colors font-bold text-white shadow-lg active:scale-[0.98]">
+                    Generate Strong Password
+                </button>
+            </div>
+
+            <!-- How It Works (Visualizer placeholder) -->
+            <div class="flex-grow p-6 rounded-3xl glass-card flex flex-col">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-microscope text-brandpurple"></i> How It Works (DSA)
+                </h3>
+                
+                <div class="flex-grow flex flex-col gap-4">
+                    <div class="info-accordion cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-800 transition-colors" data-target="avl-info">
+                        <div class="flex justify-between items-center font-semibold">
+                            <span><i class="fa-solid fa-tree text-green-500 mr-2"></i> AVL Tree Detection</span>
+                            <i class="fa-solid fa-chevron-down text-slate-400"></i>
+                        </div>
+                        <div id="avl-info" class="hidden text-sm text-slate-500 dark:text-slate-400 mt-4 leading-relaxed space-y-4">
+                            <h4 class="text-base font-bold text-slate-700 dark:text-slate-300">Why We Used an AVL Tree in Our Password Analyzer</h4>
+                            <p>To make our password strength analyzer fast, efficient, and reliable, we implemented a custom AVL Tree to store and check against thousands of common weak passwords.</p>
+                            
+                            <h5 class="font-bold text-slate-700 dark:text-slate-300 mt-2">What is an AVL Tree?</h5>
+                            <p>An AVL Tree (named after inventors Adelson-Velsky and Landis, 1962) is a self-balancing Binary Search Tree (BST). In a normal binary search tree, inserting passwords in sorted or near-sorted order can turn the tree into a long chain (like a linked list), making searches slow — O(N) time in the worst case.</p>
+                            <p>An AVL Tree solves this by automatically maintaining balance. For every node, the height difference between its left and right subtrees (called the balance factor) is at most 1 (-1, 0, or +1). This guarantees that the tree height remains <code class="bg-slate-200 dark:bg-slate-700 px-1 rounded text-brandpink">O(log N)</code>, so all operations (search, insert) are extremely fast even with a very large dictionary of weak passwords.</p>
+
+                            <h5 class="font-bold text-slate-700 dark:text-slate-300 mt-2">How AVL Tree Maintains Balance</h5>
+                            <p>When a new password is inserted and any node becomes unbalanced (balance factor becomes +2 or -2), the tree performs rotations to restore balance. There are four possible cases:</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Left-Left (LL)</strong> → Single Right Rotation</li>
+                                <li><strong>Right-Right (RR)</strong> → Single Left Rotation</li>
+                                <li><strong>Left-Right (LR)</strong> → Left Rotation on left child + Right Rotation</li>
+                                <li><strong>Right-Left (RL)</strong> → Right Rotation on right child + Left Rotation</li>
+                            </ul>
+                            <p>Our implementation correctly handles all four cases along with proper height updates after each rotation.</p>
+
+                            <h5 class="font-bold text-slate-700 dark:text-slate-300 mt-4 border-t border-slate-200 dark:border-slate-700 pt-4">How We Used AVL Tree in This Project</h5>
+                            <p>We created a dedicated <code class="bg-slate-200 dark:bg-slate-700 px-1 rounded">AVLTree</code> class that acts as a high-performance dictionary for weak passwords:</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>Building the Dictionary:</strong> We load thousands of common weak passwords (e.g., "password123", "admin"). All passwords are automatically converted to lowercase for consistency. Each insertion keeps the tree perfectly balanced.</li>
+                                <li><strong>Exact Match Check:</strong> Checks if the user's entire password exactly matches any known weak password. Time complexity: <code class="bg-slate-200 dark:bg-slate-700 px-1 rounded text-brandpink">O(log M)</code> very fast.</li>
+                                <li><strong>Smart Substring Detection:</strong> Even if the user modifies a weak password (e.g., <code>MyPassword123!</code>), the system detects dangerous substrings of length 4 or more. This catches clever attempts to bypass simple dictionary checks.</li>
+                            </ul>
+                            
+                            <div class="mt-6 p-4 bg-brandblue/5 dark:bg-brandblue/10 rounded-xl border border-brandblue/20">
+                                <h6 class="font-bold text-branddark dark:text-brandblue mb-2">Why AVL Tree was the right choice:</h6>
+                                <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+                                    <li>Guaranteed fast lookups (unlike unbalanced BSTs)</li>
+                                    <li>Lower memory usage compared to hash tables</li>
+                                    <li>Keeps data sorted (bonus for future features)</li>
+                                    <li>Excellent learning opportunity while delivering real performance</li>
+                                </ul>
+                                <p class="mt-3 text-sm italic text-slate-600 dark:text-slate-400">This design makes our analyzer significantly stronger than basic exact-match checkers and helps users create truly secure passwords.</p>
+                            </div>
+
+                            <a href="avl-visualizer.html" class="inline-block mt-4 w-full text-center py-3 px-4 bg-gradient-to-r from-brandblue to-brandpurple hover:opacity-90 transition-opacity rounded-xl text-white font-bold shadow-lg">
+                                <i class="fa-solid fa-project-diagram mr-2"></i> Open AVL Tree Visualizer
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="info-accordion cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-800 transition-colors" data-target="bplus-info">
+                        <div class="flex justify-between items-center font-semibold">
+                            <span><i class="fa-solid fa-database text-emerald-500 mr-2"></i> B+ Tree Database Storage</span>
+                            <i class="fa-solid fa-chevron-down text-slate-400"></i>
+                        </div>
+                        <div id="bplus-info" class="hidden text-sm text-slate-500 dark:text-slate-400 mt-4 leading-relaxed space-y-4">
+                            <h4 class="text-base font-bold text-slate-700 dark:text-slate-300">Fast Block Storage & Range Queries with B+ Trees</h4>
+                            <p>While AVL Trees are incredible for fast, memory-based lookups, we integrated <strong>B+ Trees</strong> to represent how enterprise databases (like MySQL and PostgreSQL) might store millions of leaked passwords securely on disk.</p>
+                            
+                            <h5 class="font-bold text-slate-700 dark:text-slate-300 mt-2">What makes B+ Trees Special?</h5>
+                            <p>Unlike standard Binary Trees, a single B+ Tree node (or block) can hold multiple keys and have many children (M-ary tree). Furthermore, all the actual credentials sit at exactly the same bottom level (the leaves). The inner nodes merely serve as signposts to guide the search, and all leaf nodes are linked together sequentially like a linked list.</p>
+                            
+                            <div class="mt-4 p-4 bg-emerald-500/10 rounded-xl border border-emerald-500/20">
+                                <h6 class="font-bold text-emerald-700 dark:text-emerald-400 mb-2">Why we explored this structure:</h6>
+                                <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+                                    <li><strong>Range Queries:</strong> The sequentially linked leaves allow developers to retrieve "all cracked passwords starting with 'p' to 's'" instantly without traversing the tree repeatedly.</li>
+                                    <li><strong>Disk Optimized:</strong> "Fat" nodes map perfectly to hard-disk block sizes, minimizing slow, mechanical disk reads.</li>
+                                    <li><strong>Self-balancing:</strong> Splits and bounds gracefully when saturated, maintaining consistent access speeds.</li>
+                                </ul>
+                            </div>
+
+                            <a href="bplustree-visualizer.html" class="inline-block mt-4 w-full text-center py-3 px-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 transition-opacity rounded-xl text-white font-bold shadow-lg">
+                                <i class="fa-solid fa-project-diagram mr-2"></i> Open B+ Tree Visualizer
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="info-accordion cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-800 transition-colors" data-target="heap-info">
+                        <div class="flex justify-between items-center font-semibold">
+                            <span><i class="fa-solid fa-layer-group text-yellow-500 mr-2"></i> Heaps & Priority</span>
+                            <i class="fa-solid fa-chevron-down text-slate-400"></i>
+                        </div>
+                        <div id="heap-info" class="hidden text-sm text-slate-500 dark:text-slate-400 mt-4 leading-relaxed space-y-4">
+                            <h4 class="text-base font-bold text-slate-700 dark:text-slate-300">Intelligent Feedback with Min-Heaps</h4>
+                            <p>When our analyzer checks a password, it doesn't just spit out a random list of errors. It evaluates over 15 different vectors simultaneously (length, case, symbols, entropy) and assigns a <strong>Score Impact</strong> to each.</p>
+                            
+                            <h5 class="font-bold text-slate-700 dark:text-slate-300 mt-2">Why use a Priority Queue / Heap?</h5>
+                            <p>To ensure that the most critical vulnerability is always shown to you first, we insert all generated feedback into a <strong>Min-Heap Data Structure</strong> based on the score impact. A Min-Heap is a specialized tree where the parent node is always smaller (more negative impact) than its children.</p>
+                            
+                            <div class="mt-4 p-4 bg-yellow-500/10 rounded-xl border border-yellow-500/20">
+                                <h6 class="font-bold text-yellow-700 dark:text-yellow-500 mb-2">Advantages:</h6>
+                                <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+                                    <li><strong>O(1) Access:</strong> The absolute worst vulnerability is always at the root of the tree, accessible instantly.</li>
+                                    <li><strong>O(log N) Insertion:</strong> New vulnerabilities quickly bubble up to their correct priority level.</li>
+                                </ul>
+                            </div>
+
+                            <a href="heap-visualizer.html" class="inline-block mt-4 w-full text-center py-3 px-4 bg-gradient-to-r from-yellow-500 to-amber-500 hover:opacity-90 transition-opacity rounded-xl text-white font-bold shadow-lg">
+                                <i class="fa-solid fa-project-diagram mr-2"></i> Open Heap Visualizer
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="info-accordion cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-800 transition-colors" data-target="graph-info">
+                        <div class="flex justify-between items-center font-semibold">
+                            <span><i class="fa-solid fa-diagram-project text-blue-500 mr-2"></i> Attack Graphs</span>
+                            <i class="fa-solid fa-chevron-down text-slate-400"></i>
+                        </div>
+                        <div id="graph-info" class="hidden text-sm text-slate-500 dark:text-slate-400 mt-4 leading-relaxed space-y-4">
+                            <h4 class="text-base font-bold text-slate-700 dark:text-slate-300">Simulating Hackers with Weighted Graphs</h4>
+                            <p>Thinking you're clever by changing 'a' to '@' or 's' to '$'? Hackers know this. Our analyzer uses a <strong>Weighted Attack Graph</strong> to simulate how attacker scripts traverse common keyboard substitutions.</p>
+                            
+                            <h5 class="font-bold text-slate-700 dark:text-slate-300 mt-2">How it works:</h5>
+                            <p>We represent characters as nodes, and common replacements (Leet speak, spatial keyboard layout like 'Q' next to 'W') as mapped edges. If your password follows these edges, the "cost" of the hacker guessing your password drops exponentially, drastically cutting down the estimated crack time!</p>
+                            
+                            <div class="mt-4 p-4 bg-blue-500/10 rounded-xl border border-blue-500/20">
+                                <h6 class="font-bold text-blue-700 dark:text-blue-500 mb-2">Graph Theory in Action:</h6>
+                                <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300">
+                                    <li><strong>Adjacency Lists:</strong> We use maps to connect related symbols instantly.</li>
+                                    <li><strong>Edge Weights:</strong> A transition from 'a' to '@' might have a low weight (easy for scripts), while 'a' to '}' has high weight.</li>
+                                </ul>
+                            </div>
+
+                            <a href="graph-visualizer.html" class="inline-block mt-4 w-full text-center py-3 px-4 bg-gradient-to-r from-blue-500 to-indigo-500 hover:opacity-90 transition-opacity rounded-xl text-white font-bold shadow-lg">
+                                <i class="fa-solid fa-project-diagram mr-2"></i> Open Attack Graph Visualizer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="mt-12 py-6 text-center text-sm text-slate-500 dark:text-slate-500">
+        Built with ♥ and Data Structures. Client-Side Only. 
+    </footer>
+
+    <!-- JS Files -->
+    <script src="js/AVLTree.js"></script>
+    <script src="js/BPlusTree.js"></script>
+    <script src="js/FeatureHeap.js"></script>
+    <script src="js/AttackGraph.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
